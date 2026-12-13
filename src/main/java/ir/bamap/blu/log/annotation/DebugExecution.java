@@ -13,6 +13,12 @@ import java.lang.annotation.Target;
 @LogExecution(level = LogLevel.DEBUG)
 public @interface DebugExecution {
 
+    /**
+     * By default, equals to method name
+     */
+    @AliasFor(annotation = LogExecution.class)
+    String name() default "";
+
     @AliasFor(annotation = LogExecution.class)
     int slowThresholdMs() default 200;
 

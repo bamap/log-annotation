@@ -12,6 +12,13 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @HttpExchange(method = "GET")
 public @interface LoggableGetExchange {
+
+    /**
+     * By default, equals to method name
+     */
+    @AliasFor(annotation = LogExecution.class)
+    String name() default "";
+
     @AliasFor(annotation = LogExecution.class)
     int slowThresholdMs() default 600;
 

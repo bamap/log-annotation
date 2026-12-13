@@ -13,6 +13,12 @@ import java.lang.annotation.*;
 @HttpExchange(method = "PATCH")
 public @interface LoggablePatchExchange {
 
+    /**
+     * By default, equals to method name
+     */
+    @AliasFor(annotation = LogExecution.class)
+    String name() default "";
+
     @AliasFor(annotation = LogExecution.class)
     int slowThresholdMs() default 600;
 

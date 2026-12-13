@@ -15,6 +15,12 @@ import java.lang.annotation.*;
 )
 public @interface LoggablePostExchange {
 
+    /**
+     * By default, equals to method name
+     */
+    @AliasFor(annotation = LogExecution.class)
+    String name() default "";
+
     @AliasFor(annotation = LogExecution.class)
     int slowThresholdMs() default 600;
 

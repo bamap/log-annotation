@@ -12,6 +12,11 @@ import java.lang.annotation.Target;
 @Target({ElementType.TYPE, ElementType.METHOD})
 public @interface LogExecution {
 
+    /**
+     * By default, equals to method name
+     */
+    String name() default "";
+
     int slowThresholdMs() default 200;
 
     LogLevel level() default LogLevel.INFO;
